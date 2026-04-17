@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding Comercial - Raiz Vendas e Marketing</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cobalt: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#0047AB', // Azul Cobalto Principal
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+        }
+        input:focus, textarea:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(0, 71, 171, 0.3);
+            border-color: #0047AB;
+        }
+        .step {
+            display: none;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        .step.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased text-gray-800 min-h-screen flex items-center justify-center py-10 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-3xl w-full bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100">
+        
+        <!-- Cabeçalho Raiz Vendas e Marketing -->
+        <div class="bg-cobalt-800 px-8 py-8 text-center text-white relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-full opacity-10 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyMCIgaGVpZ2h0PSIyMCI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=')]"></div>
+            <h1 class="text-3xl font-extrabold mb-2 relative z-10 tracking-tight">RAIZ VENDAS E MARKETING</h1>
+            <p class="text-blue-100 text-sm font-medium relative z-10 tracking-widest uppercase">Mapeamento Estratégico Comercial</p>
+        </div>
+
+        <div class="px-8 py-8">
+            <form id="onboarding-form">
+
+                <!-- PASSO 0: Introdução e Dica do Áudio -->
+                <div class="step active" id="step-0">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4">Bem-vindo(a) ao nosso Mapeamento!</h2>
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Para criarmos os melhores scripts e abordagens de vendas para o seu negócio, precisamos entender a fundo o seu produto e o seu mercado.
+                        </p>
+                        
+                        <!-- Alerta Prominente -->
+                        <div class="bg-blue-50 border-l-4 border-cobalt-800 p-6 rounded-r-xl shadow-sm text-left mb-8">
+                            <div class="flex items-start">
+                                <svg class="w-8 h-8 text-cobalt-800 mr-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                                <div>
+                                    <h3 class="text-lg font-bold text-cobalt-900">Dica de Ouro: Use o microfone do teclado!</h3>
+                                    <p class="text-sm text-cobalt-800 mt-1 font-medium">
+                                        Nas próximas perguntas, não economize palavras. Recomendamos fortemente que você use o ícone de <strong>microfone no teclado do seu celular</strong> para ditar as respostas. Fale como se estivesse me vendendo seu serviço. Quanto mais detalhes, melhor!
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center">
+                        <button type="button" onclick="nextStep(1)" class="bg-cobalt-800 hover:bg-cobalt-900 text-white font-bold py-4 px-10 rounded-xl shadow-lg transition duration-200 text-lg w-full sm:w-auto">
+                            Começar Agora
+                        </button>
+                    </div>
+                </div>
+
+                <!-- PASSO 1: Empresa -->
+                <div class="step" id="step-1">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">1. Identificação</h2>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="empresa">Qual o nome da Empresa? *</label>
+                            <input type="text" id="empresa" name="empresa" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="localizacao">Onde a sua empresa está localizada? *</label>
+                            <p class="text-xs text-gray-500 mb-2">Cidade e Estado (ou endereço completo se tiver sede/loja física).</p>
+                            <input type="text" id="localizacao" name="localizacao" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="responsavel">Seu Nome (Responsável/Dono) *</label>
+                            <input type="text" id="responsavel" name="responsavel" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="socios">Possui sócio(s) ou outras pessoas responsáveis? (Opcional)</label>
+                            <p class="text-xs text-gray-500 mb-2">Se sim, informe o nome e o cargo/função (Ex: João - Sócio, Maria - Gerente).</p>
+                            <input type="text" id="socios" name="socios" placeholder="Ex: João (Sócio), Maria (Gerente)" class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition">
+                        </div>
+                    </div>
+                    <div class="flex justify-between mt-10">
+                        <button type="button" onclick="prevStep(0)" class="text-gray-500 hover:text-gray-700 font-medium py-3 px-6">Voltar</button>
+                        <button type="button" onclick="validateAndNext(1, 2)" class="bg-cobalt-800 hover:bg-cobalt-900 text-white font-bold py-3 px-8 rounded-xl shadow-md transition">Próximo Passo</button>
+                    </div>
+                </div>
+
+                <!-- PASSO 2: Nicho e Região -->
+                <div class="step" id="step-2">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">2. Mercado de Atuação</h2>
+                        <span class="text-xs bg-blue-100 text-cobalt-800 font-bold px-3 py-1 rounded-full flex items-center">
+                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                            Dite as respostas
+                        </span>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="nicho">Qual é o seu NICHO específico? *</label>
+                            <p class="text-xs text-gray-500 mb-2">Ex: Agências de marketing digital, consultórios de odontologia, lojas de e-commerce, indústria alimentícia, etc.</p>
+                            <textarea id="nicho" name="nicho" rows="3" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="regiao">Qual a REGIÃO ou CONTEXTO de atuação? *</label>
+                            <p class="text-xs text-gray-500 mb-2">Ex: Mercado Nacional (Brasil), Focado em São Paulo capital, etc.</p>
+                            <input type="text" id="regiao" name="regiao" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition">
+                        </div>
+                        <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-xl mt-4">
+                            <label class="block text-sm font-bold text-gray-800 mb-2" for="anti_icp">Qualificação Negativa: Quem NÃO é o seu público-alvo? *</label>
+                            <p class="text-xs text-gray-600 mb-2">Para não perdermos tempo: existe algum perfil de empresa, faturamento ou pessoa que você NÃO atende de jeito nenhum ou que dá muita dor de cabeça?</p>
+                            <textarea id="anti_icp" name="anti_icp" rows="2" required class="w-full px-4 py-3 bg-white border border-gray-300 rounded-xl transition"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex justify-between mt-10">
+                        <button type="button" onclick="prevStep(1)" class="text-gray-500 hover:text-gray-700 font-medium py-3 px-6">Voltar</button>
+                        <button type="button" onclick="validateAndNext(2, 3)" class="bg-cobalt-800 hover:bg-cobalt-900 text-white font-bold py-3 px-8 rounded-xl shadow-md transition">Próximo Passo</button>
+                    </div>
+                </div>
+
+                <!-- PASSO 3: Oferta e Problema -->
+                <div class="step" id="step-3">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">3. A Oferta</h2>
+                        <span class="text-xs bg-blue-100 text-cobalt-800 font-bold px-3 py-1 rounded-full flex items-center">
+                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                            Dite as respostas
+                        </span>
+                    </div>
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="oferta">Descreva a sua OFERTA. O que exatamente você vende? *</label>
+                            <p class="text-xs text-gray-500 mb-2">Seja claro. Ex: Gestão de tráfego pago, consultoria de processos, software financeiro, etc.</p>
+                            <textarea id="oferta" name="oferta" rows="2" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="ticket_medio">Qual é o Ticket Médio / Valor dessa oferta? *</label>
+                            <p class="text-xs text-gray-500 mb-2">Ex: Mensalidade de R$ 1.500 ou valor único de R$ 5.000.</p>
+                            <input type="text" id="ticket_medio" name="ticket_medio" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="problema">Qual é o principal PROBLEMA que você resolve? *</label>
+                            <p class="text-xs text-gray-500 mb-2">O que tira o sono do seu cliente que seu produto resolve? Seja profundo.</p>
+                            <textarea id="problema" name="problema" rows="2" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="como_ajuda">Por que o seu produto/serviço ajuda essa pessoa? *</label>
+                            <p class="text-xs text-gray-500 mb-2">Explique o motivo central de sua solução dar certo. Como ela age na prática para aliviar a dor do cliente?</p>
+                            <textarea id="como_ajuda" name="como_ajuda" rows="2" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="resultado">Qual RESULTADO específico você entrega? *</label>
+                            <p class="text-xs text-gray-500 mb-2">Ex: Aumentar vendas em 40%, reduzir custos em 30%, triplicar número de leads.</p>
+                            <textarea id="resultado" name="resultado" rows="2" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition"></textarea>
+                        </div>
+                        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 rounded-r-xl mt-4">
+                            <label class="block text-sm font-bold text-gray-800 mb-2" for="diferencial">O "Diferencial de Ouro" *</label>
+                            <p class="text-xs text-gray-600 mb-2">Se eu te colocar na frente do seu cliente ideal AGORA, qual é aquele argumento matador que faz ele querer fechar na hora com você?</p>
+                            <textarea id="diferencial" name="diferencial" rows="2" required class="w-full px-4 py-3 bg-white border border-gray-300 rounded-xl transition"></textarea>
+                        </div>
+                    </div>
+                    <div class="flex justify-between mt-10">
+                        <button type="button" onclick="prevStep(2)" class="text-gray-500 hover:text-gray-700 font-medium py-3 px-6">Voltar</button>
+                        <button type="button" onclick="validateAndNext(3, 4)" class="bg-cobalt-800 hover:bg-cobalt-900 text-white font-bold py-3 px-8 rounded-xl shadow-md transition">Próximo Passo</button>
+                    </div>
+                </div>
+
+                <!-- PASSO 4: Processo de Vendas (NOVO) -->
+                <div class="step" id="step-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900">4. Processo de Vendas e Alinhamento</h2>
+                        <span class="text-xs bg-blue-100 text-cobalt-800 font-bold px-3 py-1 rounded-full flex items-center hidden sm:flex">
+                            <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                            Dite as respostas
+                        </span>
+                    </div>
+                    
+                    <div class="bg-blue-50 border-l-4 border-cobalt-800 p-6 rounded-r-xl shadow-sm mb-8">
+                        <h3 class="font-bold text-cobalt-900 mb-2">Como funciona o nosso agendamento:</h3>
+                        <ul class="list-disc pl-5 text-sm text-cobalt-800 space-y-2">
+                            <li>Nosso agendamento é feito <strong>através de ligação</strong>.</li>
+                            <li>Nós enviamos uma mensagem para você com os dados do cliente, e você adiciona na sua agenda ou ferramenta de reunião.</li>
+                            <li>Enviamos um <strong>lembrete de 10 minutos</strong> antes da reunião acontecer.</li>
+                            <li><strong>Importante:</strong> Pedimos que, assim que a reunião for agendada, você envie uma mensagem para o cliente com o intuito de gerar conexão antes da chamada!</li>
+                        </ul>
+                    </div>
+
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="processo_vendas">Como funciona o seu processo de vendas hoje? *</label>
+                            <p class="text-xs text-gray-500 mb-2">Essa venda é feita presencialmente ou online? Se for online, qual ferramenta você usa (Zoom, Meet, Teams)? Explique o passo a passo.</p>
+                            <textarea id="processo_vendas" name="processo_vendas" rows="3" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="objecoes">Quais são as objeções/desculpas mais comuns que você ouve? *</label>
+                            <p class="text-xs text-gray-500 mb-2">Ex: "Achei caro", "Já tenho quem faz isso", "Preciso ver com meu sócio". Liste as principais para já sabermos contorná-las.</p>
+                            <textarea id="objecoes" name="objecoes" rows="2" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="ferramenta_agenda">Onde essa agenda de reuniões é marcada? *</label>
+                            <p class="text-xs text-gray-500 mb-2">Ex: Agenda do Google, Calendly, WhatsApp, etc.</p>
+                            <input type="text" id="ferramenta_agenda" name="ferramenta_agenda" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-gray-700 mb-2" for="crm">Você utiliza algum CRM ou outra ferramenta de gestão? *</label>
+                            <p class="text-xs text-gray-500 mb-2">Ex: Não utilizo, RD Station, HubSpot, Planilha, etc.</p>
+                            <input type="text" id="crm" name="crm" required class="w-full px-4 py-3 bg-gray-50 border border-gray-300 rounded-xl transition">
+                        </div>
+                    </div>
+                    <div class="flex justify-between mt-10">
+                        <button type="button" onclick="prevStep(3)" class="text-gray-500 hover:text-gray-700 font-medium py-3 px-6">Voltar</button>
+                        <button type="button" onclick="validateAndNext(4, 5)" class="bg-cobalt-800 hover:bg-cobalt-900 text-white font-bold py-3 px-8 rounded-xl shadow-md transition">Próximo Passo</button>
+                    </div>
+                </div>
+
+                <!-- PASSO 5: Materiais e Envio -->
+                <div class="step" id="step-5">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-6">5. Materiais Complementares</h2>
+                    
+                    <div class="bg-gray-50 border border-gray-200 rounded-xl p-6 mb-8">
+                        <h3 class="font-bold text-gray-800 mb-3">Para finalizar, preciso que você me envie diretamente no WhatsApp:</h3>
+                        <ul class="list-disc pl-5 text-gray-600 space-y-2 mb-6">
+                            <li>Seu perfil do Instagram / Site</li>
+                            <li>Apresentações institucionais (PDF, Links)</li>
+                            <li>Nomes ou prints de <strong>Casos de Sucesso</strong> que você atendeu</li>
+                        </ul>
+                        
+                        <label class="flex items-start cursor-pointer group">
+                            <div class="flex items-center h-6">
+                                <input id="materiais_check" name="materiais_check" type="checkbox" required class="w-6 h-6 text-cobalt-800 bg-white border-gray-300 rounded focus:ring-cobalt-800 cursor-pointer">
+                            </div>
+                            <div class="ml-3 text-sm">
+                                <span class="font-bold text-gray-900 group-hover:text-cobalt-800 transition">Sim, estou ciente.</span>
+                                <p class="text-gray-500">Eu vou enviar os materiais, casos de sucesso e links diretamente no WhatsApp de atendimento.</p>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="flex justify-between items-center mt-10">
+                        <button type="button" onclick="prevStep(4)" class="text-gray-500 hover:text-gray-700 font-medium py-3 px-6">Voltar</button>
+                        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-4 px-8 rounded-xl shadow-lg transition duration-200 flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                            Copiar Respostas e Finalizar
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+
+            <!-- TELA DE SUCESSO E REDIRECIONAMENTO WHATSAPP (Oculta) -->
+            <div id="success-screen" class="hidden text-center py-8">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                </div>
+                <h2 class="text-3xl font-extrabold text-gray-900 mb-4">Texto Copiado com Sucesso!</h2>
+                <p class="text-gray-600 text-lg mb-8 max-w-md mx-auto">
+                    As suas respostas foram formatadas e copiadas para a área de transferência do seu celular/computador.
+                </p>
+
+                <div class="bg-cobalt-50 border border-cobalt-100 p-6 rounded-2xl mb-8">
+                    <h3 class="font-bold text-cobalt-900 mb-2">Próximo Passo (Importante):</h3>
+                    <p class="text-cobalt-800 mb-6">Clique no botão abaixo para abrir nosso WhatsApp. <strong>Cole as respostas lá</strong> e envie os materiais que combinamos!</p>
+                    
+                    <a id="whatsapp-btn" href="https://wa.me/5521920194389" target="_blank" class="inline-flex items-center justify-center w-full bg-[#25D366] hover:bg-[#1ebd5b] text-white font-bold py-4 px-8 rounded-xl shadow-lg transition duration-200 text-lg">
+                        <svg class="w-6 h-6 mr-2" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 0C5.385 0 0 5.385 0 12.031c0 2.124.551 4.148 1.587 5.952L.47 24l6.195-1.62c1.761.942 3.731 1.442 5.366 1.442 6.646 0 12.031-5.385 12.031-12.031S18.677 0 12.031 0zm3.568 17.26c-.161.455-.935.882-1.306.915-.366.033-.882.115-2.825-.689-2.339-.966-3.83-3.351-3.945-3.504-.115-.153-.941-1.254-.941-2.392s.595-1.696.812-1.926c.217-.23.471-.287.629-.287.158 0 .316 0 .455.006.144.006.335-.054.516.381.185.441.628 1.536.684 1.648.056.112.093.242.016.395-.077.153-.115.251-.23.385-.115.134-.242.285-.345.388-.112.112-.234.238-.104.462.13.224.58 1.036 1.314 1.695.946.85 1.745 1.116 1.972 1.23.227.112.361.094.496-.06.135-.154.58-0.675.736-.908.156-.233.311-.194.517-.116.206.078 1.306.616 1.529.728.223.112.373.167.427.261.054.094.054.545-.107 1m0 0"></path></svg>
+                        Enviar Respostas no WhatsApp
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Lógica JavaScript -->
+    <script>
+        // Sistema de abas/passos
+        function showStep(stepNumber) {
+            document.querySelectorAll('.step').forEach(step => step.classList.remove('active'));
+            document.getElementById('step-' + stepNumber).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function nextStep(stepNumber) {
+            showStep(stepNumber);
+        }
+
+        function prevStep(stepNumber) {
+            showStep(stepNumber);
+        }
+
+        // Validação antes de avançar
+        function validateAndNext(current, next) {
+            let isValid = true;
+            const currentStep = document.getElementById('step-' + current);
+            const inputs = currentStep.querySelectorAll('input[required], textarea[required]');
+            
+            inputs.forEach(input => {
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.classList.add('border-red-500', 'ring-1', 'ring-red-500');
+                    input.focus();
+                } else {
+                    input.classList.remove('border-red-500', 'ring-1', 'ring-red-500');
+                }
+            });
+
+            if (isValid) {
+                nextStep(next);
+            }
+        }
+
+        // Função principal ao submeter o formulário
+        document.getElementById('onboarding-form').addEventListener('submit', function(event) {
+            event.preventDefault(); // Evita recarregar a página
+            
+            const formData = new FormData(this);
+            
+            // Criação do texto formatado com os insumos
+            const textoFormatado = `*RESPOSTAS ONBOARDING - BDR / PRÉ-VENDAS*\n\n` +
+                                 `*Empresa:* ${formData.get('empresa')}\n` +
+                                 `*Localização:* ${formData.get('localizacao')}\n` +
+                                 `*Responsável:* ${formData.get('responsavel')}\n` +
+                                 `*Sócios/Outros:* ${formData.get('socios') || 'Nenhum'}\n\n` +
+                                 `*NICHO:* ${formData.get('nicho')}\n` +
+                                 `*ANTI-ICP (Não atende):* ${formData.get('anti_icp')}\n\n` +
+                                 `*REGIÃO/CONTEXTO:* ${formData.get('regiao')}\n\n` +
+                                 `*MINHA OFERTA:* ${formData.get('oferta')}\n` +
+                                 `*TICKET MÉDIO:* ${formData.get('ticket_medio')}\n\n` +
+                                 `*PROBLEMA QUE RESOLVO:* ${formData.get('problema')}\n\n` +
+                                 `*POR QUE O PRODUTO AJUDA:* ${formData.get('como_ajuda')}\n\n` +
+                                 `*RESULTADO QUE ENTREGO:* ${formData.get('resultado')}\n\n` +
+                                 `*DIFERENCIAL DE OURO:* ${formData.get('diferencial')}\n\n` +
+                                 `*PROCESSO DE VENDAS:* ${formData.get('processo_vendas')}\n\n` +
+                                 `*OBJEÇÕES COMUNS:* ${formData.get('objecoes')}\n\n` +
+                                 `*ONDE AGENDA:* ${formData.get('ferramenta_agenda')}\n\n` +
+                                 `*CRM UTILIZADO:* ${formData.get('crm')}\n\n` +
+                                 `*Ciente dos materiais e processos:* Sim, enviarei a seguir.\n`;
+
+            // Copiar para a área de transferência
+            copiarParaClipboard(textoFormatado);
+            
+            // Ocultar formulário e mostrar sucesso
+            this.style.display = 'none';
+            document.getElementById('success-screen').classList.remove('hidden');
+            
+            // Atualizar o link do WhatsApp para já levar o texto (opcional, facilita ainda mais para o usuário)
+            const zapBtn = document.getElementById('whatsapp-btn');
+            const mensagemCodificada = encodeURIComponent(textoFormatado);
+            zapBtn.href = `https://wa.me/5521920194389?text=${mensagemCodificada}`;
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Função auxiliar para copiar texto
+        function copiarParaClipboard(texto) {
+            // Forçamos a criação de um elemento textarea para garantir o funcionamento da cópia
+            // Este método antigo ainda é o mais confiável em sistemas embutidos e smartphones
+            let textArea = document.createElement("textarea");
+            textArea.value = texto;
+            
+            // Movemos para fora da tela para não quebrar o layout visualmente
+            textArea.style.position = "fixed";
+            textArea.style.left = "-999999px";
+            textArea.style.top = "-999999px";
+            
+            document.body.appendChild(textArea);
+            textArea.focus();
+            textArea.select();
+            
+            try {
+                // Executa o comando de cópia
+                document.execCommand('copy');
+            } catch (err) {
+                console.error('Erro ao copiar texto nativamente:', err);
+            } finally {
+                // Limpa o textarea invisível do código
+                textArea.remove();
+            }
+        }
+    </script>
+</body>
+</html>
